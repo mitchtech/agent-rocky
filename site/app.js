@@ -63,6 +63,7 @@ const MOODS = {
   session_started: 'greet', prompt_submitted: 'work', annoyed: 'alarm', approval_required: 'question', input_required: 'question',
   ready_for_input: 'hum', turn_completed: 'success', out_of_astrophage: 'alarm', astrophage_low: 'warn', out_of_xenonite: 'warn', memory_full: 'warn', error: 'alarm',
   tool_failed: 'alarm', subagent_started: 'greet', context_compacting: 'hum', session_ended: 'hum', 'easter-egg': 'success',
+  agent_completed: 'success', quota_resumed: 'greet', permission_denied: 'alarm', task_completed: 'success', teammate_idle: 'hum', interrupted: 'question',
 };
 const mood = event => (event.includes('destructive') ? 'alarm' : MOODS[event.split(' ')[0]] || 'question');
 const color = name => getComputedStyle(panel).getPropertyValue(`--mood-${name}`).trim() || '#ffd58a';

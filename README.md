@@ -34,7 +34,7 @@
 </table>
 
 Rocky sound notifications for coding agents, from *Project Hail Mary*. Native
-sound integrations for **Claude Code**, **Codex**, and **Gemini CLI**, plus a
+sound integrations for **Claude Code**, **Codex**, **Gemini CLI**, and **Antigravity CLI**, plus a
 small event interface for other agents and scripts. One shared player supports
 macOS, Linux, and Windows. An optional animated Rocky pet ships for Codex.
 
@@ -93,7 +93,11 @@ claude plugin install rocky@agent-rocky
 ```
 
 Inside a Claude Code session, the same steps are `/plugin marketplace add` and
-`/plugin install`.
+`/plugin install`. Installing from `/plugin` asks for a sound preset;
+change it later with `/plugin configure rocky@agent-rocky`. The
+`claude plugin install` command does not prompt; add `--config preset=attention` to
+choose. This choice needs Claude Code 2.1.271 or newer. The plugin also adds
+the **Rocky Dark** and **Rocky Light** color themes to `/theme`.
 
 ### Codex
 
@@ -124,7 +128,20 @@ gemini extensions link ./dist/gemini
 The repository root is for shared sources and discovery; Gemini's executable
 hook file is included in the generated extension, not the source root. Install
 published release assets rather than linking the repository root or a raw Git
-branch. See [Gemini integration](docs/gemini.md).
+branch. Installation asks for an optional preset setting, and the
+extension adds the **Rocky Dark** and **Rocky Light** themes to `/theme`.
+See [Gemini integration](docs/gemini.md).
+
+### Antigravity CLI
+
+```bash
+agy plugin install https://github.com/mitchtech/agent-rocky
+```
+
+Antigravity CLI (`agy`) has no permission or notification hook, so it gets
+Rocky's greeting, "Amaze! Amaze! Amaze!", and, when enabled, the error and
+interruption cues; "Too much!" plays when a run exceeds its token budget. Approval and question alerts are not available there. See
+[Antigravity integration](docs/antigravity.md).
 
 ### Running alongside the other Agent plugins
 
@@ -204,6 +221,12 @@ releases. See the [pet guide](docs/pets.md) for installation, web upload,
 | `subagent_started` | A subagent starts work | "Grace Rocky save stars." "Rocky will build workshop here." (Eridian greeting) | Off |
 | `context_compacting` | Context is about to be compacted | "Rocky can't forget." | Off |
 | `session_ended` | A session ends | "Grace go home." "We go home." "Thank you, thank you, thank you." | Off |
+| `agent_completed` | A Claude Code background session finishes | "Good, good, good." (Eridian major chord) | On for Claude |
+| `quota_resumed` | Claude Code resumes a task paused by a usage limit | "Thumbs up, baby." | On for Claude |
+| `permission_denied` | Claude Code's auto mode denies a tool call | "Could not fix." (Eridian minor chord) | On for Claude |
+| `task_completed` | An agent marks a task done | "Fist my bump." | Off |
+| `teammate_idle` | An agent-team teammate goes idle | "This room boring." (Eridian hum) | Off |
+| `interrupted` | You interrupt a Codex turn or cancel an Antigravity run | "What problem, question?" | Off |
 | Easter egg | | Rocky's purr, his singing, his song, and "Six seven, question?" | 2% of session, prompt, ready, and completion cues |
 
 Parenthesized entries are Eridian chords. Every line and its source is listed in
@@ -280,11 +303,12 @@ agent-rocky config --effective
 Changes persist immediately and apply to the next hook, without restarting.
 Global mute/unmute preserves individual event preferences.
 
-- The **attention** preset keeps the approval, question, ready, and usage
-  alarms (`out_of_astrophage`, `astrophage_low`, `out_of_xenonite`,
-  `memory_full`). It turns
-  off session, prompt, annoyed, completion, error, tool-failure, subagent,
-  compaction, and session-end cues.
+- The **attention** preset keeps the approval, question, ready, background
+  completion, and usage cues (`out_of_astrophage`, `astrophage_low`,
+  `out_of_xenonite`, `memory_full`, `agent_completed`, `quota_resumed`). It
+  turns off session, prompt, annoyed, completion, error, tool-failure,
+  subagent, compaction, permission-denied, task, teammate, interruption, and
+  session-end cues.
 - The **default** preset restores event enablement. It leaves your custom
   clips, audio directory, easter-egg setting, and global mute preference
   unchanged.
@@ -351,8 +375,14 @@ writing anything.
 | `AGENT_ROCKY_CONFIG` | Explicit configuration file path |
 | `AGENT_ROCKY_AUDIO_DIR` | Overrides the audio directory |
 | `AGENT_ROCKY_STATE_DIR` | Overrides the local playback state directory |
+| `AGENT_ROCKY_DEFAULT_PRESET` | Install-time preset, below saved preferences (Gemini CLI setting) |
 
 Configure environment variables before starting the agent.
+
+Install-time choices (Claude Code `userConfig`, exported as
+`CLAUDE_PLUGIN_OPTION_PRESET`, or Gemini CLI extension settings) replace the built-in defaults.
+A choice saved with `agent-rocky preset` takes precedence over them, and `agent-rocky status`
+shows both.
 
 Repeats and overlaps are handled like this:
 

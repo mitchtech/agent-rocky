@@ -1,6 +1,6 @@
 {
   "name": "agent-rocky",
-  "version": "0.2.1",
+  "version": "0.3.0",
   "description": "Rocky (Project Hail Mary) sound notifications for coding agents, and an animated Codex pet. Amaze amaze amaze!",
   "type": "module",
   "bin": {
@@ -24,8 +24,11 @@
     "pets",
     "plugin.json",
     ".claude-plugin",
+    ".antigravity-plugin",
     ".agents/plugins",
     "hooks",
+    "themes",
+    "hooks.json",
     "docs",
     "CHANGELOG.md",
     "assets/previews/icon.png",
@@ -68,6 +71,7 @@
     "gemini-cli",
     "gemini-cli-extension",
     "codex-pet",
-    "statusline"
+    "statusline",
+    "antigravity"
   ]
 }

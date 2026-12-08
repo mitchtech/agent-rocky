@@ -24,6 +24,12 @@ Why each event plays what it plays, what else would fit, and how to change it.
 | `subagent_started` | `saves-stars`, `build-workshop`, `eridian-greet` | A crew member setting off. Off by default. |
 | `context_compacting` | `cant-forget` | Rocky's memory is perfect; the context window's is not. Off by default. |
 | `session_ended` | `grace-go-home`, `we-go-home`, `thank-you` | Farewells. Off by default. |
+| `agent_completed` | `good-good-good`, `eridian-happy` | A background session finished; Rocky approves of other people's work too. |
+| `quota_resumed` | `thumbs-up-baby` | The usage limit reset and the paused task picked up again. |
+| `permission_denied` | `could-not-fix`, `eridian-sad` | Auto mode refused the call. The same line as `tool_failed`, which is off by default. |
+| `task_completed` | `fist-my-bump` | A task checked off. Off by default; task lists move fast. |
+| `teammate_idle` | `this-room-boring`, `eridian-hum` | An idle agent-team teammate, as bored as Rocky in quarantine. Off by default. |
+| `interrupted` | `what-problem` | You stopped the turn; Rocky asks what went wrong. Off by default. |
 | Easter egg | `purr`, `singing`, `song`, `six-seven` | Rare, and only on non-urgent cues. |
 
 Every clip, its words, and its source are listed in the [audio notice](../audio/NOTICE.md).

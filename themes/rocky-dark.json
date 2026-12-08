@@ -1,0 +1,13 @@
+{
+  "name": "Rocky Dark",
+  "base": "dark",
+  "overrides": {
+    "claude": "#ff7a45",
+    "permission": "#ffd58a",
+    "suggestion": "#ffb08a",
+    "success": "#6fd08c",
+    "warning": "#ffd58a",
+    "error": "#ff5c45",
+    "promptBorder": "#2a2c31"
+  }
+}
