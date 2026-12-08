@@ -12,6 +12,9 @@ description: >-
   "turn on session end sounds", "Eridian only", "only the chords", "no English lines",
   "astrophage alarm", "not enough sound", "set a fuel budget", "set an astrophage budget",
   "statusline astrophage meter", "memory gauge", "context full sound", "preview a Rocky sound", "play fist my bump",
+  "background agent sounds", "turn off agent completed", "usage resumed sound",
+  "permission denied sound", "auto mode denied", "task completed sounds",
+  "teammate idle sounds", "interrupt sound",
   "play we die we die we die", or asks to inspect or adjust Agent Rocky notifications.
   DO NOT TRIGGER when: the user wants operating system volume controls, unrelated
   notification settings, Agent Navi controls (use navi-control), Agent Johnny 5
@@ -53,6 +56,12 @@ into the corresponding event:
 | Subagents starting ("Grace Rocky save stars") | `subagent_started` |
 | Compaction ("Rocky can't forget") | `context_compacting` |
 | Session end ("Grace go home") | `session_ended` |
+| Background session finished (Claude Code agent view) | `agent_completed` |
+| Usage limit reset and the paused task resumed | `quota_resumed` |
+| Auto mode denied a tool call | `permission_denied` |
+| Task list item completed | `task_completed` |
+| Agent-team teammate idle | `teammate_idle` |
+| Interrupted turn (Codex) or canceled run (Antigravity) | `interrupted` |
 | Rare purring, singing, and "Six seven, question?" | `easter-egg` |
 
 The destructive alarm is part of `approval_required`; it cannot be muted
@@ -74,6 +83,12 @@ troubleshooting do not imply muting, unmuting, applying a preset, or playing
 audio. Always specify an event or explicit `all`. Global mute/unmute preserves
 event preferences. Presets change event enablement and preserve clips and
 global mute.
+
+Claude Code and Gemini CLI can also set a preset at install time.
+Those are defaults: a saved `preset` wins, and `status` shows both.
+To change the install-time choice itself, point the user to
+`/plugin configure rocky@agent-rocky` (Claude Code) or
+`gemini extensions config agent-rocky` (Gemini CLI).
 
 Changes persist outside plugin caches and take effect on the next hook. Report
 the resulting status. If `AGENT_ROCKY_MUTE` overrides the saved preference,

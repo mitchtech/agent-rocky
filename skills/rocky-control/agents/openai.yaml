@@ -1,0 +1,5 @@
+interface:
+  display_name: "Rocky Control"
+  short_description: "Inspect and mute Agent Rocky sounds"
+  brand_color: "#FF7A45"
+  default_prompt: "Show my Agent Rocky sound status"

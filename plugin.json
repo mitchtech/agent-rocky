@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "rocky",
-  "version": "0.2.1",
+  "version": "0.3.0",
   "description": "Rocky (Project Hail Mary) sound notifications for coding agents, and an animated Codex pet. Amaze amaze amaze!",
   "author": {
     "name": "Michael J. Mitchell",
@@ -30,7 +30,11 @@
         "displayName": "Agent Rocky",
         "shortDescription": "Rocky sounds for agents, plus an animated Codex pet",
         "developerName": "Michael J. Mitchell",
-        "category": "Productivity"
+        "category": "Productivity",
+        "brandColor": "#FF7A45",
+        "logo": "./assets/previews/icon.png",
+        "composerIcon": "./assets/previews/icon.png",
+        "websiteURL": "https://mitchtech.github.io/agent-rocky/"
       }
     }
   }
